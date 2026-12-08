@@ -1,0 +1,14 @@
+name: Build Windows MSI
+on: { workflow_dispatch: {}, push: { tags: ["v*"] } }
+jobs:
+  msi:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build
+        shell: pwsh
+        run: ./build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with: { name: HybridVector-msi, path: dist/*.msi }
